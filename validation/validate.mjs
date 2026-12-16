@@ -5,7 +5,7 @@ import YAML from 'yaml';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skillDirectories = new Set([
-  'skills/core', 'skills/quality', 'skills/agent-engineering', 'skills/languages', 'skills/frameworks',
+  'skills/core', 'skills/quality', 'skills/agent-engineering', 'skills/languages', 'skills/frameworks', 'skills/engineering',
 ]);
 
 export function readText(filePath) {
@@ -111,9 +111,10 @@ export function validateRepository(repoRoot = root) {
   for (const [category, count] of categoryCounts) if (!skillDirectories.has(`skills/${category}`)) errors.push(`unexpected skill category 'skills/${category}'`);
 
   const listedFiles = [
-    'README.md', 'validation/README.md',
+    'README.md', 'CONTRIBUTING.md', 'AGENTS.md', 'CHANGELOG.md', 'PROVENANCE.md', 'validation/README.md',
     'policies/README.md', 'policies/engineering.md', 'policies/security.md', 'policies/permissions.md', 'policies/completion.md',
     'workflows/README.md', 'workflows/change.md', 'workflows/review.md', 'workflows/dependency-update.md',
+    'workflows/multi-model-review.md', 'workflows/pull-request.md', 'workflows/pr-monitoring.md', 'workflows/continuation.md',
   ];
   for (const rel of listedFiles) {
     const filePath = path.join(repoRoot, rel);
@@ -126,9 +127,9 @@ export function validateRepository(repoRoot = root) {
     if (fs.existsSync(filePath)) { const content = readText(filePath); for (const ref of refs) if (!content.includes(`(${ref})`)) errors.push(`${portablePath(path.relative(repoRoot, filePath))}: missing link to '${ref}'`); }
   }
   const workflowRequirements = new Map([
-    ['workflows/change.md', ['planning-and-architecture', 'readability', 'debugging', 'testing', 'verification']],
+    ['workflows/change.md', ['planning-and-architecture', 'readability', 'debugging', 'testing-strategy', 'testing', 'engineering-workflow', 'verification']],
     ['workflows/review.md', ['code-review', 'security-review', 'accessibility', 'verification']],
-    ['workflows/dependency-update.md', ['security-review', 'planning-and-architecture', 'testing', 'verification']],
+    ['workflows/dependency-update.md', ['dependencies', 'ci-cd', 'security-review', 'planning-and-architecture', 'testing', 'verification']],
   ]);
   for (const [rel, ids] of workflowRequirements) {
     const filePath = path.join(repoRoot, rel);

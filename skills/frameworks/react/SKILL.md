@@ -6,6 +6,8 @@ description: "Build, change, debug, or review React components and user interfac
 
 ## Instructions
 
+Measure rendering before optimizing. Avoid speculative memoization; inspect expensive calculations, unnecessary state, and avoidable renders using the installed React tooling. Cancel stale requests or deduplicate equivalent in-flight work where behavior requires it, and ensure caching keys and invalidation match the data contract. Consider bundle and loading cost as well as runtime cost. Keep state near its owner and effects tied to external synchronization and lifecycle. Use native HTML and Web Platform behavior where appropriate; visual design guidance is in the [frontend design reference](../react/references/frontend-design.md).
+
 Activate for React component behavior, hooks, UI state, rendering, React-specific debugging, or tests. Do not activate for a non-React interface merely because it has similar concepts. This skill works without Next.js. React work may benefit from `typescript-javascript` guidance where the project uses it; JavaScript-only React projects are fully supported and must not be migrated to TypeScript by default.
 
 ### Components, hooks, and state

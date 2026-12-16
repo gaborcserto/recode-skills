@@ -8,3 +8,5 @@ description: "Improve or review accessibility of user interfaces against WCAG 2.
 
 Prefer semantic elements and native controls, following the project's design-system and interaction conventions. When making a compliance claim, identify the applicable normative WCAG criterion and version. Verify names, roles, states, keyboard operation, visible focus, focus order/management, contrast, zoom/reflow, motion, and screen-reader behavior as relevant. Distinguish automated checks from manual keyboard, focus, zoom, motion, and screen-reader checks; automated tools alone do not establish full conformance. Completion: issues, checks, applicable criteria, and unverified criteria reported.
 
+Include theme and localization states where applicable: text expansion, directionality, contrast in each theme, and responsive reflow. Visual polish and design-system consistency are separate review questions; the React `frontend-design` reference covers layout, tokens, interaction states, and rendered viewports, without treating it as accessibility conformance evidence.
+

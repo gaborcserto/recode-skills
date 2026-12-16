@@ -1,6 +1,6 @@
 # Validation and human review
 
-Run `npm run validate` and `npm test` from the repository root. The validator discovers skills directly and checks metadata, catalog structure, local links, workflow references and evaluation fixture fields. It does not evaluate prose quality, host discovery, selection, compliance or task success.
+Run `npm run validate` and `npm test` from the repository root. The validator discovers skills directly across accepted category roots (including `engineering`) and checks metadata, catalog structure, local skill links, repository/workflow references and evaluation fixture fields. It does not evaluate prose quality, responsibility overlap, host discovery, selection, compliance or task success. `PROVENANCE.md` is a concise maintained record, not a license scanner.
 
 For skill changes, review activation boundaries, overlap, authorization, project precedence, independently usable instructions, actionable completion criteria, owner-local references and provenance. For policies and workflows also review precedence and permission boundaries.
 

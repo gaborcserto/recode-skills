@@ -10,3 +10,5 @@ This repository contains reusable Agent Skills, policies, workflows, and validat
 - Run `node validation/validate.mjs` and `node --test validation/validator.test.mjs` for changes to this catalog.
 
 See `policies/` for shared guidance. A target project's local instructions take precedence over generic preferences in this repository.
+
+Optional Markdown sequences are not automatically loaded as skills. Consult [workflow discovery](workflows/README.md) when task conditions match. Use selective installation guidance in [CONTRIBUTING.md](CONTRIBUTING.md); preserve complete skill directories and relative references. No host compatibility is certified.

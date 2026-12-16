@@ -45,13 +45,13 @@ test('recognizes native Windows and POSIX separators while preserving spaces', (
   assert.equal(path.posix.basename(path.posix.dirname(posixFile)), 'my-skill');
   assert.equal(path.posix.relative(path.posix.dirname(posixFile), path.posix.resolve(path.posix.dirname(posixFile), 'references/guide file.md')), 'references/guide file.md');
 });
-test('discovers all thirteen skill definitions and directory names', () => {
+test('discovers all twenty-two skill definitions and directory names', () => {
   const result = validateRepository();
-  assert.equal(result.skillCount, 13);
+  assert.equal(result.skillCount, 22);
   assert.deepEqual(result.errors, []);
 });
 test('repository accepts a newly added skill without a fixed skill count', () => withTemp(dir => {
-  write(dir, 'skills/core/new-skill/SKILL.md', valid('new-skill'));
+  write(dir, 'skills/engineering/new-skill/SKILL.md', valid('new-skill'));
   write(dir, 'validation/evaluations.json', JSON.stringify(['activate','do-not-activate','overlap','regression','verification','authorization','security'].map((kind, i) => ({ id: `case-${i}`, skill: 'new-skill', kind, activate: kind !== 'do-not-activate', prompt: 'Prompt', expected: 'Outcome' }))));
   const result = validateRepository(dir);
   assert.equal(result.skillCount, 1);

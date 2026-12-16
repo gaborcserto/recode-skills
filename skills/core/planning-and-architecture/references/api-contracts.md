@@ -1,3 +1,3 @@
 # API contracts
 
-Trace producers and actual consumers, including older deployed versions. Compare requests, responses, errors, authentication, runtime validation, schemas and documentation; generated types alone do not enforce runtime behavior. Check optionality, defaults and semantics in both directions. Exercise representative compatibility at the boundary and synchronize generated clients. For breaking changes plan versioning, rollout and migration according to project constraints.
+Reusable rules for provider-independent schemas, runtime validation, compatibility, and evolution have one canonical owner: the `api-contracts` skill at `skills/engineering/api-contracts/SKILL.md`. Use this reference to place that guidance in architecture work. This file remains for architecture-specific application: identify producer and consumer boundaries, supported deployment versions, and the migration sequence; do not duplicate the contract rules here.
